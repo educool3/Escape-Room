@@ -8,8 +8,14 @@
       console.error('Fișierele jocului nu s-au încărcat complet.');
       return;
     }
-
-    window.Game.boot();
+    if (!window.Auth) {
+      document.getElementById('login-error').textContent = 'Autentificarea nu s-a încărcat. Reîncarcă pagina.';
+      return;
+    }
+    window.Auth.init(function (username, reset) {
+      window.U.Store.useAccount(username, reset);
+      window.Game.boot();
+    });
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);

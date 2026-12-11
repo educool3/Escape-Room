@@ -184,9 +184,22 @@
   }
 
   /* ---------- salvarea progresului (localStorage) ---------- */
-  var KEY = 'educool3-escape-room-v1';
+  var KEY = 'educool3-evadarea-magica-v1';
   var Store = {
     data: null,
+    useAccount: function (username, reset) {
+      if (!/^[a-z0-9._-]{1,32}$/.test(username)) throw new Error('Cont invalid.');
+      KEY = 'educool3-evadarea-magica-v1:' + username;
+      this.data = null;
+      // Resetare cerută din pagina admin/: se aplică o singură dată pe fiecare dispozitiv.
+      var resetKey = 'educool3-evadarea-magica-reset-v1:' + username;
+      try {
+        if (reset && localStorage.getItem(resetKey) !== reset) {
+          localStorage.removeItem(KEY);
+          localStorage.setItem(resetKey, reset);
+        }
+      } catch (e) { /* mod privat */ }
+    },
     defaults: function () {
       return { name: '', level: 2, size: 4, muted: false, avatar: '🙂', rooms: {}, mystery: { plays: 0, stars: 0 } };
     },

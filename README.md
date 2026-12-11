@@ -1,6 +1,6 @@
 # 🗝️ Evadarea Magică
 
-Ediția educool3 pornește direct, fără autentificare sau panou de administrare. Progresul se salvează local în browser.
+Ediția educool3 are 35 de conturi noi: 30 de elevi (`user01`–`user30`) și 5 cadre didactice (`cd01`–`cd05`). Parolele se distribuie separat. Progresul se păstrează separat pentru fiecare cont.
 
 
 Joc de tip **escape room pentru copii de clasele I–IV**, în limba română.
@@ -248,3 +248,7 @@ pentru lumea 1, în `js/worlds.js` pentru celelalte). La fiecare joc se aleg
 - Singura resursă externă sunt fonturile Google (Fredoka + Nunito);
   fără internet, jocul folosește fonturile de sistem și merge la fel.
 
+
+## Administrare educool3
+
+Panoul este la `./admin/`. Contul `admin` poate adăuga și șterge conturi, reseta progresul și genera parole de 8 caractere. Schimbările actualizează `accounts.json` prin API-ul GitHub. Cheia dedicată este criptată în `admin/key.json`, cu parola administratorului. Datele de acces în clar se păstrează separat de repository.
